@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: api-agenda
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/bd-agenda?useSSL=false&serverTimezone=America/Sao_Paulo&allowPublicKeyRetrieval=true
+    username: coti
+    password: Coti2026
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: coti
+    password: coti
+    virtual-host: /
+    queue-name: notificacoes
+
+server:
+  port: 8083
+
+cors:
+  enabled: http://localhost:4200
+
+jwt:
+  secret: dd59a65c-4c76-4323-bfb3-9ddd552d16ed
